@@ -1,0 +1,22 @@
+[
+  {
+    "title": "Reset Password",
+    "content": "Users can reset their password from Settings > Security. After clicking reset password an email verification link will be sent."
+  },
+  {
+    "title": "Account Deletion",
+    "content": "Users can delete their account permanently from Account Settings. This action cannot be undone."
+  },
+  {
+    "title": "Update Email",
+    "content": "Users can update their email address from profile settings."
+  },
+  {
+    "title": "Change Username",
+    "content": "Users can change their username once every 30 days from profile settings."
+  },
+  {
+    "title": "Two Factor Authentication",
+    "content": "Users can enable two factor authentication from security settings to improve account security."
+  }
+]
