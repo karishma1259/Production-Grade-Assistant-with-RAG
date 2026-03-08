@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>RAG Assistant</title>
+</head>
+
+<body>
+
+<h2>GenAI RAG Chat</h2>
+
+<div id="chat"></div>
+
+<input id="message" placeholder="Ask question"/>
+<button onclick="send()">Send</button>
+
+<script>
+
+let sessionId = localStorage.getItem("sessionId");
+
+if(!sessionId){
+sessionId=Math.random().toString(36)
+localStorage.setItem("sessionId",sessionId)
+}
+
+async function send(){
+
+const msg=document.getElementById("message").value
+
+const res=await fetch("http://127.0.0.1:8000/api/chat",{
+
+method:"POST",
+headers:{"Content-Type":"application/json"},
+
+body:JSON.stringify({
+sessionId:sessionId,
+message:msg
+})
+
+})
+
+const data=await res.json()
+
+document.getElementById("chat").innerHTML+=
+"<p><b>You:</b>"+msg+"</p>"
+
+document.getElementById("chat").innerHTML+=
+"<p><b>Bot:</b>"+data.reply+"</p>"
+
+}
+
+</script>
+
+</body>
+</html>
